@@ -1,14 +1,14 @@
 # Superconductivity Critical Temperature Prediction
 
 <p align="center">
-  <b>ElasticNet • Ridge • Lasso • Linear Regression • FastAPI • Railway</b>
+  <b>ElasticNet • Ridge • Lasso • Linear Regression • FastAPI • Render</b>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/scikit--learn-ML-orange?logo=scikitlearn&logoColor=white" />
   <img src="https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white" />
-  <a href="https://superconductivity-ml-api.up.railway.app/"><img src="https://img.shields.io/badge/Live%20API-Railway-success?logo=railway&logoColor=white" /></a>
+  <a href="https://superconductivity-elasticnet-regression.onrender.com/"><img src="https://img.shields.io/badge/Live%20API-Render-success?logo=render&logoColor=white" /></a>
   <a href="https://github.com/mightyalok00/superconductivity-elasticnet-regression/actions/workflows/api-ci.yml"><img src="https://github.com/mightyalok00/superconductivity-elasticnet-regression/actions/workflows/api-ci.yml/badge.svg" /></a>
   <img src="https://img.shields.io/badge/API-v1.2.0-5eead4" />
   <img src="https://img.shields.io/badge/Model-v1.0.0-60a5fa" />
@@ -33,7 +33,7 @@ A reproducible machine-learning project for predicting superconducting critical 
 | Analytical coverage | **16/16 questions answered** |
 | API | FastAPI **v1.2.0** |
 | Model artifact | ElasticNet **v1.0.0** |
-| Deployment | [Live on Railway](https://superconductivity-ml-api.up.railway.app/) |
+| Deployment | [Live on Render](https://superconductivity-elasticnet-regression.onrender.com/) |
 | CI | API tests + model artifact build |
 | License | MIT |
 
@@ -176,19 +176,19 @@ The model is intended as **decision support**, not as proof of causation or a re
 
 ## Live Deployment
 
-**Production API:** https://superconductivity-ml-api.up.railway.app
+**Production API:** https://superconductivity-elasticnet-regression.onrender.com
 
 | Resource | URL |
 |---|---|
-| Interactive Application | https://superconductivity-ml-api.up.railway.app/ |
-| Swagger API Docs | https://superconductivity-ml-api.up.railway.app/docs |
-| Health Check | https://superconductivity-ml-api.up.railway.app/health |
-| Model Information | https://superconductivity-ml-api.up.railway.app/api/v1/model-info |
-| Feature Schema | https://superconductivity-ml-api.up.railway.app/api/v1/schema |
-| Live Metrics | https://superconductivity-ml-api.up.railway.app/api/v1/metrics |
-| Sample Payload | https://superconductivity-ml-api.up.railway.app/api/v1/sample |
+| Interactive Application | https://superconductivity-elasticnet-regression.onrender.com/ |
+| Swagger API Docs | https://superconductivity-elasticnet-regression.onrender.com/docs |
+| Health Check | https://superconductivity-elasticnet-regression.onrender.com/health |
+| Model Information | https://superconductivity-elasticnet-regression.onrender.com/api/v1/model-info |
+| Feature Schema | https://superconductivity-elasticnet-regression.onrender.com/api/v1/schema |
+| Live Metrics | https://superconductivity-elasticnet-regression.onrender.com/api/v1/metrics |
+| Sample Payload | https://superconductivity-elasticnet-regression.onrender.com/api/v1/sample |
 
-The production service runs on Railway with **Railpack**, one replica, an **On Failure** restart policy, and the `/health` endpoint as its deployment health check.
+The public demo runs on Render using the repository Dockerfile. The free instance may take a minute to wake after inactivity.
 
 ---
 
@@ -237,13 +237,13 @@ Legacy routes remain available where applicable for compatibility.
 
 ## Production Deployment
 
-The repository is deployed as an interactive FastAPI application on Railway.
+The repository is deployed as an interactive FastAPI application on Render.
 
 ### Runtime Architecture
 
 At runtime the service:
 
-1. starts Uvicorn on Railway's injected `$PORT`,
+1. starts Uvicorn on Render's injected `$PORT`,
 2. exposes `/health` immediately for deployment health checks,
 3. loads `outputs/models/elasticnet_v1.joblib` when predictions are requested,
 4. validates the full 81-feature schema,
@@ -252,7 +252,7 @@ At runtime the service:
 
 If the saved artifact is unavailable, the application can fit a fallback ElasticNet model from `data/raw/train.csv`.
 
-### Railway Configuration
+### Optional Railway Configuration
 
 ~~~bash
 uvicorn app:app --host 0.0.0.0 --port $PORT
@@ -268,10 +268,10 @@ The included `railway.json` configures:
 ### Quick API Test
 
 ~~~bash
-curl https://superconductivity-ml-api.up.railway.app/api/v1/model-info
+curl https://superconductivity-elasticnet-regression.onrender.com/api/v1/model-info
 ~~~
 
-For an interactive request, open the [live application](https://superconductivity-ml-api.up.railway.app/) or [Swagger docs](https://superconductivity-ml-api.up.railway.app/docs).
+For an interactive request, open the [live application](https://superconductivity-elasticnet-regression.onrender.com/) or [Swagger docs](https://superconductivity-elasticnet-regression.onrender.com/docs).
 
 ---
 
@@ -533,7 +533,7 @@ The modeling and deployment workflows use:
 - Ruff
 - Docker
 - GitHub Actions
-- Railway
+- Render (public demo) and Railway (optional configuration)
 
 ---
 
@@ -566,7 +566,7 @@ The modeling and deployment workflows use:
 
 SEO & Digital Marketing professional transitioning into **Data Science, AI and Machine Learning**, with a focus on practical analytics, reproducible ML workflows, model interpretation, and deployable applications.
 
-[GitHub Profile](https://github.com/mightyalok00) · [LinkedIn](https://www.linkedin.com/in/alok-agarwal-seo-ai-ml/) · [Live ML App](https://superconductivity-ml-api.up.railway.app/)
+[GitHub Profile](https://github.com/mightyalok00) · [LinkedIn](https://www.linkedin.com/in/alok-agarwal-seo-ai-ml/) · [Live ML App](https://superconductivity-elasticnet-regression.onrender.com/)
 
 ---
 
